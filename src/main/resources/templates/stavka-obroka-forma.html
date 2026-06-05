@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="sr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Stavka obroka forma - FitLife Tracker</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header>
+    <h1>Forma za stavku obroka</h1>
+    <p>Dodavanje namirnice u postojeći obrok</p>
+</header>
+
+<nav>
+    <a href="/">Početna</a>
+    <a href="/korisnici">Korisnici</a>
+    <a href="/namirnice">Namirnice</a>
+    <a href="/obroci">Obroci</a>
+    <a href="/stavke-obroka">Stavke obroka</a>
+    <a href="/vezbe">Vežbe</a>
+    <a href="/treninzi">Treninzi</a>
+    <a href="/napredak">Napredak</a>
+</nav>
+
+<main>
+    <section class="form-section">
+        <h2>Podaci o stavci obroka</h2>
+
+        <form class="fit-form" th:action="@{/stavke-obroka/sacuvaj}" th:object="${stavkaObroka}" method="post">
+
+            <input type="hidden" th:field="*{id}">
+
+            <div class="form-group">
+                <label>Obrok:</label>
+                <select th:field="*{obrokId}" required>
+                    <option value="">Izaberi obrok</option>
+                    <option th:each="obrok : ${obroci}"
+                            th:value="${obrok.id}"
+                            th:text="${fitLifeService.findKorisnikById(obrok.korisnikId).ime + ' - ' + obrok.tipObroka + ' - ' + obrok.datum}">
+                        Obrok
+                    </option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Namirnica:</label>
+                <select th:field="*{namirnicaId}" required>
+                    <option value="">Izaberi namirnicu</option>
+                    <option th:each="namirnica : ${namirnice}"
+                            th:value="${namirnica.id}"
+                            th:text="${namirnica.naziv}">
+                        Namirnica
+                    </option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Količina u gramima:</label>
+                <input type="number" step="0.1" th:field="*{kolicinaGrama}" required>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-primary">Sačuvaj</button>
+                <a class="btn-secondary" href="/stavke-obroka">Nazad</a>
+            </div>
+
+        </form>
+    </section>
+</main>
+
+<footer>
+    <p>IT355 - Prvi projektni zadatak</p>
+</footer>
+
+</body>
+</html>

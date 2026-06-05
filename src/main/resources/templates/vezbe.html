@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="sr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Vežbe - FitLife Tracker</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header>
+    <h1>Vežbe</h1>
+    <p>Pregled vežbi po mišićnim grupama</p>
+</header>
+
+<nav>
+    <a href="/">Početna</a>
+    <a href="/korisnici">Korisnici</a>
+    <a href="/namirnice">Namirnice</a>
+    <a href="/obroci">Obroci</a>
+    <a href="/stavke-obroka">Stavke obroka</a>
+    <a href="/vezbe">Vežbe</a>
+    <a href="/treninzi">Treninzi</a>
+    <a href="/napredak">Napredak</a>
+</nav>
+
+<main>
+    <section class="table-section">
+        <h2>Lista vežbi</h2>
+
+        <a class="btn-primary" href="/vezbe/dodaj">Dodaj vežbu</a>
+
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Naziv</th>
+                <th>Mišićna grupa</th>
+                <th>Opis</th>
+                <th>Nivo težine</th>
+                <th>Akcije</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="vezba : ${vezbe}">
+                <td th:text="${vezba.id}">1</td>
+                <td th:text="${vezba.naziv}">Hip thrust</td>
+                <td th:text="${vezba.misicnaGrupa}">Gluteus</td>
+                <td th:text="${vezba.opis}">Opis</td>
+                <td th:text="${vezba.nivoTezine}">Srednji</td>
+                <td>
+                    <a class="btn-small" th:href="@{/vezbe/izmeni/{id}(id=${vezba.id})}">Izmeni</a>
+                    <a class="btn-danger" th:href="@{/vezbe/obrisi/{id}(id=${vezba.id})}">Obriši</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+
+<footer>
+    <p>IT355 - Prvi projektni zadatak</p>
+</footer>
+
+</body>
+</html>

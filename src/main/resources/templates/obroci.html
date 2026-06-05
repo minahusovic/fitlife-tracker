@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="sr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Obroci - FitLife Tracker</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header>
+    <h1>Obroci</h1>
+    <p>Pregled celih obroka korisnika</p>
+</header>
+
+<nav>
+    <a href="/">Početna</a>
+    <a href="/korisnici">Korisnici</a>
+    <a href="/namirnice">Namirnice</a>
+    <a href="/obroci">Obroci</a>
+    <a href="/stavke-obroka">Stavke obroka</a>
+    <a href="/vezbe">Vežbe</a>
+    <a href="/treninzi">Treninzi</a>
+    <a href="/napredak">Napredak</a>
+</nav>
+
+<main>
+    <section class="table-section">
+        <h2>Lista obroka</h2>
+
+        <a class="btn-primary" href="/obroci/dodaj">Dodaj obrok</a>
+        <a class="btn-secondary" href="/stavke-obroka">Pogledaj stavke obroka</a>
+
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Korisnik</th>
+                <th>Tip obroka</th>
+                <th>Datum</th>
+                <th>Napomena</th>
+                <th>Akcije</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="obrok : ${obroci}">
+                <td th:text="${obrok.id}">1</td>
+                <td th:with="korisnik=${fitLifeService.findKorisnikById(obrok.korisnikId)}"
+                    th:text="${korisnik.ime + ' ' + korisnik.prezime}">
+                     Korisnik
+</td>
+                <td th:text="${obrok.tipObroka}">Rucak</td>
+                <td th:text="${obrok.datum}">2026-06-04</td>
+                <td th:text="${obrok.napomena}">Napomena</td>
+                <td>
+                    <a class="btn-small" th:href="@{/obroci/izmeni/{id}(id=${obrok.id})}">Izmeni</a>
+                    <a class="btn-danger" th:href="@{/obroci/obrisi/{id}(id=${obrok.id})}">Obriši</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+
+<footer>
+    <p>IT355 - Prvi projektni zadatak</p>
+</footer>
+
+</body>
+</html>

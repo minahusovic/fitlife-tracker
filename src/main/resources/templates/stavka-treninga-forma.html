@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="sr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Stavka treninga forma - FitLife Tracker</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header>
+    <h1>Forma za stavku treninga</h1>
+    <p>Dodavanje vežbe u postojeći trening</p>
+</header>
+
+<nav>
+    <a href="/">Početna</a>
+    <a href="/korisnici">Korisnici</a>
+    <a href="/namirnice">Namirnice</a>
+    <a href="/obroci">Obroci</a>
+    <a href="/stavke-obroka">Stavke obroka</a>
+    <a href="/vezbe">Vežbe</a>
+    <a href="/treninzi">Treninzi</a>
+    <a href="/stavke-treninga">Stavke treninga</a>
+    <a href="/napredak">Napredak</a>
+</nav>
+
+<main>
+    <section class="form-section">
+        <h2>Podaci o stavci treninga</h2>
+
+        <form class="fit-form" th:action="@{/stavke-treninga/sacuvaj}" th:object="${stavkaTreninga}" method="post">
+
+            <input type="hidden" th:field="*{id}">
+
+            <div class="form-group">
+                <label>Trening:</label>
+                <select th:field="*{treningId}" required>
+                    <option value="">Izaberi trening</option>
+                    <option th:each="trening : ${treninzi}"
+                            th:value="${trening.id}"
+                            th:text="${'Trening #' + trening.id + ' - ' + trening.tipTreninga + ' - ' + trening.datum}">
+                        Trening
+                    </option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Vežba:</label>
+                <select th:field="*{vezbaId}" required>
+                    <option value="">Izaberi vežbu</option>
+                    <option th:each="vezba : ${vezbe}"
+                            th:value="${vezba.id}"
+                            th:text="${vezba.naziv + ' - ' + vezba.misicnaGrupa}">
+                        Vežba
+                    </option>
+                </select>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Broj serija:</label>
+                    <input type="number" th:field="*{brojSerija}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Broj ponavljanja:</label>
+                    <input type="number" th:field="*{brojPonavljanja}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Težina u kg:</label>
+                    <input type="number" step="0.1" th:field="*{tezina}" required>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-primary">Sačuvaj</button>
+                <a class="btn-secondary" href="/stavke-treninga">Nazad</a>
+            </div>
+
+        </form>
+    </section>
+</main>
+
+<footer>
+    <p>IT355 - Prvi projektni zadatak</p>
+</footer>
+
+</body>
+</html>

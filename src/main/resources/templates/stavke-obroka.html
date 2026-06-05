@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="sr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Stavke obroka - FitLife Tracker</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header>
+    <h1>Stavke obroka</h1>
+    <p>Pregled namirnica koje čine jedan obrok</p>
+</header>
+
+<nav>
+    <a href="/">Početna</a>
+    <a href="/korisnici">Korisnici</a>
+    <a href="/namirnice">Namirnice</a>
+    <a href="/obroci">Obroci</a>
+    <a href="/stavke-obroka">Stavke obroka</a>
+    <a href="/vezbe">Vežbe</a>
+    <a href="/treninzi">Treninzi</a>
+    <a href="/napredak">Napredak</a>
+</nav>
+
+<main>
+    <section class="table-section">
+        <h2>Lista stavki obroka</h2>
+
+        <a class="btn-primary" href="/stavke-obroka/dodaj">Dodaj stavku obroka</a>
+
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Obrok</th>
+                <th>Namirnica</th>
+                <th>Količina</th>
+                <th>Kalorije</th>
+                <th>Proteini</th>
+                <th>UH</th>
+                <th>Masti</th>
+                <th>Akcije</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="stavka : ${stavkeObroka}">
+                <td th:text="${stavka.id}">1</td>
+
+                <td th:with="obrok=${fitLifeService.findObrokById(stavka.obrokId)}"
+                    th:text="${obrok.tipObroka + ' - ' + obrok.datum}">
+                    Ručak
+                </td>
+
+                <td th:with="namirnica=${fitLifeService.findNamirnicaById(stavka.namirnicaId)}"
+                    th:text="${namirnica.naziv}">
+                    Namirnica
+                </td>
+
+                <td th:text="${stavka.kolicinaGrama + ' g'}">150 g</td>
+
+                <td th:text="${#numbers.formatDecimal(stavka.izracunajKalorije(fitLifeService.findNamirnicaById(stavka.namirnicaId)), 1, 1)}">
+                    0
+                </td>
+
+                <td th:text="${#numbers.formatDecimal(stavka.izracunajProteine(fitLifeService.findNamirnicaById(stavka.namirnicaId)), 1, 1)}">
+                    0
+                </td>
+
+                <td th:text="${#numbers.formatDecimal(stavka.izracunajUgljeneHidrate(fitLifeService.findNamirnicaById(stavka.namirnicaId)), 1, 1)}">
+                    0
+                </td>
+
+                <td th:text="${#numbers.formatDecimal(stavka.izracunajMasti(fitLifeService.findNamirnicaById(stavka.namirnicaId)), 1, 1)}">
+                    0
+                </td>
+
+                <td>
+                    <a class="btn-small" th:href="@{/stavke-obroka/izmeni/{id}(id=${stavka.id})}">Izmeni</a>
+                    <a class="btn-danger" th:href="@{/stavke-obroka/obrisi/{id}(id=${stavka.id})}">Obriši</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+
+<footer>
+    <p>IT355 - Prvi projektni zadatak</p>
+</footer>
+
+</body>
+</html>

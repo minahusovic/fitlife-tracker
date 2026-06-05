@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="sr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Napredak - FitLife Tracker</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header>
+    <h1>Napredak</h1>
+    <p>Pregled fizičkog napretka korisnika kroz vreme</p>
+</header>
+
+<nav>
+    <a href="/">Početna</a>
+    <a href="/korisnici">Korisnici</a>
+    <a href="/namirnice">Namirnice</a>
+    <a href="/obroci">Obroci</a>
+    <a href="/stavke-obroka">Stavke obroka</a>
+    <a href="/vezbe">Vežbe</a>
+    <a href="/treninzi">Treninzi</a>
+    <a href="/stavke-treninga">Stavke treninga</a>
+    <a href="/napredak">Napredak</a>
+</nav>
+
+<main>
+    <section class="table-section">
+        <h2>Lista unosa napretka</h2>
+
+        <a class="btn-primary" href="/napredak/dodaj">Dodaj napredak</a>
+
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Korisnik</th>
+                <th>Datum</th>
+                <th>Telesna težina</th>
+                <th>Obim struka</th>
+                <th>Obim kukova</th>
+                <th>Komentar</th>
+                <th>Akcije</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="napredak : ${napredakLista}">
+                <td th:text="${napredak.id}">1</td>
+                <td th:with="korisnik=${fitLifeService.findKorisnikById(napredak.korisnikId)}"
+    th:text="${korisnik.ime + ' ' + korisnik.prezime}">
+    Korisnik
+</td>
+                <td th:text="${napredak.datum}">2026-06-05</td>
+                <td th:text="${napredak.telesnaTezina + ' kg'}">63 kg</td>
+                <td th:text="${napredak.obimStruka + ' cm'}">70 cm</td>
+                <td th:text="${napredak.obimKukova + ' cm'}">98 cm</td>
+                <td th:text="${napredak.komentar}">Komentar</td>
+                <td>
+                    <a class="btn-small" th:href="@{/napredak/izmeni/{id}(id=${napredak.id})}">Izmeni</a>
+                    <a class="btn-danger" th:href="@{/napredak/obrisi/{id}(id=${napredak.id})}">Obriši</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+
+<footer>
+    <p>IT355 - Prvi projektni zadatak</p>
+</footer>
+
+</body>
+</html>

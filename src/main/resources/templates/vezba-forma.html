@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="sr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Vežba forma - FitLife Tracker</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header>
+    <h1>Forma za vežbu</h1>
+    <p>Dodavanje ili izmena vežbe</p>
+</header>
+
+<nav>
+    <a href="/">Početna</a>
+    <a href="/korisnici">Korisnici</a>
+    <a href="/namirnice">Namirnice</a>
+    <a href="/obroci">Obroci</a>
+    <a href="/stavke-obroka">Stavke obroka</a>
+    <a href="/vezbe">Vežbe</a>
+    <a href="/treninzi">Treninzi</a>
+    <a href="/napredak">Napredak</a>
+</nav>
+
+<main>
+    <section class="form-section">
+        <h2>Podaci o vežbi</h2>
+
+        <form class="fit-form" th:action="@{/vezbe/sacuvaj}" th:object="${vezba}" method="post">
+
+            <input type="hidden" th:field="*{id}">
+
+            <div class="form-group">
+                <label>Naziv:</label>
+                <input type="text" th:field="*{naziv}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Mišićna grupa:</label>
+                <input type="text" th:field="*{misicnaGrupa}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Opis:</label>
+                <input type="text" th:field="*{opis}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Nivo težine:</label>
+                <select th:field="*{nivoTezine}" required>
+                    <option value="">Izaberi nivo</option>
+                    <option value="Pocetni">Početni</option>
+                    <option value="Srednji">Srednji</option>
+                    <option value="Napredni">Napredni</option>
+                </select>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-primary">Sačuvaj</button>
+                <a class="btn-secondary" href="/vezbe">Nazad</a>
+            </div>
+
+        </form>
+    </section>
+</main>
+
+<footer>
+    <p>IT355 - Prvi projektni zadatak</p>
+</footer>
+
+</body>
+</html>

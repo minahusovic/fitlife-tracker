@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="sr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>FitLife Tracker</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header>
+    <h1>FitLife Tracker</h1>
+    <p>Aplikacija za praćenje ishrane, treninga i fizičkog napretka</p>
+</header>
+
+<nav>
+    <a href="/">Početna</a>
+    <a href="/korisnici">Korisnici</a>
+    <a href="/namirnice">Namirnice</a>
+    <a href="/obroci">Obroci</a>
+    <a href="/stavke-obroka">Stavke obroka</a>
+    <a href="/vezbe">Vežbe</a>
+    <a href="/treninzi">Treninzi</a>
+    <a href="/stavke-treninga">Stavke treninga</a>
+    <a href="/napredak">Napredak</a>
+</nav>
+
+<main>
+    <section class="hero">
+        <h2>Dobrodošli u FitLife Tracker</h2>
+        <p>
+            FitLife Tracker omogućava vođenje evidencije o korisnicima, namirnicama,
+            obrocima, treninzima, vežbama i fizičkom napretku. Aplikacija je urađena
+            kao Spring Boot MVC projekat sa Thymeleaf stranicama.
+        </p>
+    </section>
+
+    <section class="cards">
+        <a class="card-link" href="/korisnici">
+            <div class="card">
+                <h3>Korisnici</h3>
+                <p th:text="${brojKorisnika}">0</p>
+            </div>
+        </a>
+
+        <a class="card-link" href="/namirnice">
+            <div class="card">
+                <h3>Namirnice</h3>
+                <p th:text="${brojNamirnica}">0</p>
+            </div>
+        </a>
+
+        <a class="card-link" href="/obroci">
+            <div class="card">
+                <h3>Obroci</h3>
+                <p th:text="${brojObroka}">0</p>
+            </div>
+        </a>
+
+        <a class="card-link" href="/stavke-obroka">
+            <div class="card">
+                <h3>Stavke obroka</h3>
+                <p th:text="${brojStavkiObroka}">0</p>
+            </div>
+        </a>
+
+        <a class="card-link" href="/vezbe">
+            <div class="card">
+                <h3>Vežbe</h3>
+                <p th:text="${brojVezbi}">0</p>
+            </div>
+        </a>
+
+        <a class="card-link" href="/treninzi">
+            <div class="card">
+                <h3>Treninzi</h3>
+                <p th:text="${brojTreninga}">0</p>
+            </div>
+        </a>
+
+        <a class="card-link" href="/stavke-treninga">
+            <div class="card">
+                <h3>Stavke treninga</h3>
+                <p th:text="${brojStavkiTreninga}">0</p>
+            </div>
+        </a>
+
+        <a class="card-link" href="/napredak">
+            <div class="card">
+                <h3>Napredak</h3>
+                <p th:text="${brojNapredaka}">0</p>
+            </div>
+        </a>
+    </section>
+</main>
+
+<footer>
+    <p>IT355 - Prvi projektni zadatak</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="sr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Korisnici - FitLife Tracker</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header>
+    <h1>Korisnici</h1>
+    <p>Pregled svih korisnika aplikacije</p>
+</header>
+
+<nav>
+    <a href="/">Početna</a>
+    <a href="/korisnici">Korisnici</a>
+    <a href="/namirnice">Namirnice</a>
+    <a href="/obroci">Obroci</a>
+    <a href="/vezbe">Vežbe</a>
+    <a href="/treninzi">Treninzi</a>
+    <a href="/napredak">Napredak</a>
+</nav>
+
+<main>
+    <section class="table-section">
+        <h2>Lista korisnika</h2>
+        <a class="btn-primary" href="/korisnici/dodaj">Dodaj korisnika</a>
+
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Ime</th>
+                <th>Prezime</th>
+                <th>Godine</th>
+                <th>Visina</th>
+                <th>Težina</th>
+                <th>Cilj</th>
+                <th>Akcije</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="korisnik : ${korisnici}">
+                <td th:text="${korisnik.id}">1</td>
+                <td th:text="${korisnik.ime}">Ime</td>
+                <td th:text="${korisnik.prezime}">Prezime</td>
+                <td th:text="${korisnik.godine}">22</td>
+                <td th:text="${korisnik.visina}">162</td>
+                <td th:text="${korisnik.tezina}">63</td>
+                <td th:text="${korisnik.cilj}">Cilj</td>
+                <td>
+    <a class="btn-small" th:href="@{/korisnici/izmeni/{id}(id=${korisnik.id})}">Izmeni</a>
+    <a class="btn-danger" th:href="@{/korisnici/obrisi/{id}(id=${korisnik.id})}">Obriši</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+
+<footer>
+    <p>IT355 - Prvi projektni zadatak</p>
+</footer>
+
+</body>
+</html>

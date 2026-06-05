@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="sr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Namirnica forma - FitLife Tracker</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header>
+    <h1>Forma za namirnicu</h1>
+    <p>Dodavanje ili izmena nutritivnih vrednosti</p>
+</header>
+
+<nav>
+    <a href="/">Početna</a>
+    <a href="/korisnici">Korisnici</a>
+    <a href="/namirnice">Namirnice</a>
+    <a href="/obroci">Obroci</a>
+    <a href="/vezbe">Vežbe</a>
+    <a href="/treninzi">Treninzi</a>
+    <a href="/napredak">Napredak</a>
+</nav>
+
+<main>
+    <section class="form-section">
+        <h2>Podaci o namirnici</h2>
+
+        <form class="fit-form" th:action="@{/namirnice/sacuvaj}" th:object="${namirnica}" method="post">
+
+            <input type="hidden" th:field="*{id}">
+
+            <div class="form-group">
+                <label>Naziv:</label>
+                <input type="text" th:field="*{naziv}" required>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Kalorije na 100g:</label>
+                    <input type="number" step="0.1" th:field="*{kalorijeNa100g}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Proteini na 100g:</label>
+                    <input type="number" step="0.1" th:field="*{proteiniNa100g}" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Ugljeni hidrati na 100g:</label>
+                    <input type="number" step="0.1" th:field="*{ugljeniHidratiNa100g}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Masti na 100g:</label>
+                    <input type="number" step="0.1" th:field="*{mastiNa100g}" required>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-primary">Sačuvaj</button>
+                <a class="btn-secondary" href="/namirnice">Nazad</a>
+            </div>
+
+        </form>
+    </section>
+</main>
+
+<footer>
+    <p>IT355 - Prvi projektni zadatak</p>
+</footer>
+
+</body>
+</html>

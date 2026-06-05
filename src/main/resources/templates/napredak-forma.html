@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="sr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Napredak forma - FitLife Tracker</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header>
+    <h1>Forma za napredak</h1>
+    <p>Dodavanje ili izmena fizičkog napretka korisnika</p>
+</header>
+
+<nav>
+    <a href="/">Početna</a>
+    <a href="/korisnici">Korisnici</a>
+    <a href="/namirnice">Namirnice</a>
+    <a href="/obroci">Obroci</a>
+    <a href="/stavke-obroka">Stavke obroka</a>
+    <a href="/vezbe">Vežbe</a>
+    <a href="/treninzi">Treninzi</a>
+    <a href="/stavke-treninga">Stavke treninga</a>
+    <a href="/napredak">Napredak</a>
+</nav>
+
+<main>
+    <section class="form-section">
+        <h2>Podaci o napretku</h2>
+
+        <form class="fit-form" th:action="@{/napredak/sacuvaj}" th:object="${napredak}" method="post">
+
+            <input type="hidden" th:field="*{id}">
+
+            <div class="form-group">
+                <label>Korisnik:</label>
+                <select th:field="*{korisnikId}" required>
+                    <option value="">Izaberi korisnika</option>
+                    <option th:each="korisnik : ${korisnici}"
+                            th:value="${korisnik.id}"
+                            th:text="${korisnik.ime + ' ' + korisnik.prezime}">
+                        Korisnik
+                    </option>
+                </select>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Datum:</label>
+                    <input type="date" th:field="*{datum}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Telesna težina:</label>
+                    <input type="number" step="0.1" th:field="*{telesnaTezina}" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Obim struka:</label>
+                    <input type="number" step="0.1" th:field="*{obimStruka}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Obim kukova:</label>
+                    <input type="number" step="0.1" th:field="*{obimKukova}" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Komentar:</label>
+                <input type="text" th:field="*{komentar}" placeholder="npr. Dobar napredak ovog meseca">
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-primary">Sačuvaj</button>
+                <a class="btn-secondary" href="/napredak">Nazad</a>
+            </div>
+
+        </form>
+    </section>
+</main>
+
+<footer>
+    <p>IT355 - Prvi projektni zadatak</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="sr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Namirnice - FitLife Tracker</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header>
+    <h1>Namirnice</h1>
+    <p>Pregled nutritivnih vrednosti namirnica</p>
+</header>
+
+<nav>
+    <a href="/">Početna</a>
+    <a href="/korisnici">Korisnici</a>
+    <a href="/namirnice">Namirnice</a>
+    <a href="/obroci">Obroci</a>
+    <a href="/vezbe">Vežbe</a>
+    <a href="/treninzi">Treninzi</a>
+    <a href="/napredak">Napredak</a>
+</nav>
+
+<main>
+    <section class="table-section">
+        <h2>Lista namirnica</h2>
+
+        <a class="btn-primary" href="/namirnice/dodaj">Dodaj namirnicu</a>
+
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Naziv</th>
+                <th>Kalorije / 100g</th>
+                <th>Proteini / 100g</th>
+                <th>UH / 100g</th>
+                <th>Masti / 100g</th>
+                <th>Akcije</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="namirnica : ${namirnice}">
+                <td th:text="${namirnica.id}">1</td>
+                <td th:text="${namirnica.naziv}">Piletina</td>
+                <td th:text="${namirnica.kalorijeNa100g}">165</td>
+                <td th:text="${namirnica.proteiniNa100g}">31</td>
+                <td th:text="${namirnica.ugljeniHidratiNa100g}">0</td>
+                <td th:text="${namirnica.mastiNa100g}">3.6</td>
+                <td>
+                    <a class="btn-small" th:href="@{/namirnice/izmeni/{id}(id=${namirnica.id})}">Izmeni</a>
+                    <a class="btn-danger" th:href="@{/namirnice/obrisi/{id}(id=${namirnica.id})}">Obriši</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+
+<footer>
+    <p>IT355 - Prvi projektni zadatak</p>
+</footer>
+
+</body>
+</html>

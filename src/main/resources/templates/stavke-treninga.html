@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="sr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Stavke treninga - FitLife Tracker</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header>
+    <h1>Stavke treninga</h1>
+    <p>Pregled vežbi koje pripadaju određenom treningu</p>
+</header>
+
+<nav>
+    <a href="/">Početna</a>
+    <a href="/korisnici">Korisnici</a>
+    <a href="/namirnice">Namirnice</a>
+    <a href="/obroci">Obroci</a>
+    <a href="/stavke-obroka">Stavke obroka</a>
+    <a href="/vezbe">Vežbe</a>
+    <a href="/treninzi">Treninzi</a>
+    <a href="/stavke-treninga">Stavke treninga</a>
+    <a href="/napredak">Napredak</a>
+</nav>
+
+<main>
+    <section class="table-section">
+        <h2>Lista stavki treninga</h2>
+
+        <a class="btn-primary" href="/stavke-treninga/dodaj">Dodaj stavku treninga</a>
+
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Trening</th>
+                <th>Vežba</th>
+                <th>Broj serija</th>
+                <th>Broj ponavljanja</th>
+                <th>Težina</th>
+                <th>Akcije</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="stavka : ${stavkeTreninga}">
+                <td th:text="${stavka.id}">1</td>
+
+                <td th:with="trening=${fitLifeService.findTreningById(stavka.treningId)}"
+                    th:text="${trening.tipTreninga + ' - ' + trening.datum}">
+                    Trening
+                </td>
+
+                <td th:with="vezba=${fitLifeService.findVezbaById(stavka.vezbaId)}"
+                    th:text="${vezba.naziv}">
+                    Vežba
+                </td>
+
+                <td th:text="${stavka.brojSerija}">4</td>
+                <td th:text="${stavka.brojPonavljanja}">10</td>
+                <td th:text="${stavka.tezina + ' kg'}">80 kg</td>
+
+                <td>
+                    <a class="btn-small" th:href="@{/stavke-treninga/izmeni/{id}(id=${stavka.id})}">Izmeni</a>
+                    <a class="btn-danger" th:href="@{/stavke-treninga/obrisi/{id}(id=${stavka.id})}">Obriši</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+
+<footer>
+    <p>IT355 - Prvi projektni zadatak</p>
+</footer>
+
+</body>
+</html>
+</html>

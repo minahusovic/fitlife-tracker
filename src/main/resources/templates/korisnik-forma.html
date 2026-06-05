@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="sr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Korisnik forma - FitLife Tracker</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header>
+    <h1>Forma za korisnika</h1>
+    <p>Dodavanje ili izmena korisnika aplikacije</p>
+</header>
+
+<nav>
+    <a href="/">Početna</a>
+    <a href="/korisnici">Korisnici</a>
+    <a href="/namirnice">Namirnice</a>
+    <a href="/obroci">Obroci</a>
+    <a href="/vezbe">Vežbe</a>
+    <a href="/treninzi">Treninzi</a>
+    <a href="/napredak">Napredak</a>
+</nav>
+
+<main>
+    <section class="form-section">
+        <h2>Podaci o korisniku</h2>
+
+        <form class="fit-form" th:action="@{/korisnici/sacuvaj}" th:object="${korisnik}" method="post">
+
+            <input type="hidden" th:field="*{id}">
+
+            <div class="form-group">
+                <label>Ime:</label>
+                <input type="text" th:field="*{ime}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Prezime:</label>
+                <input type="text" th:field="*{prezime}" required>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Godine:</label>
+                    <input type="number" th:field="*{godine}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Visina:</label>
+                    <input type="number" step="0.1" th:field="*{visina}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Težina:</label>
+                    <input type="number" step="0.1" th:field="*{tezina}" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Cilj:</label>
+                <input type="text" th:field="*{cilj}" required>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-primary">Sačuvaj</button>
+                <a class="btn-secondary" href="/korisnici">Nazad</a>
+            </div>
+
+        </form>
+    </section>
+</main>
+
+<footer>
+    <p>IT355 - Prvi projektni zadatak</p>
+</footer>
+
+</body>
+</html>
